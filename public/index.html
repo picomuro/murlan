@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Murlan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SCHERMATA 1: HOME (crea o entra) ============ -->
+  <main id="schermata-home" class="schermata">
+    <h1 class="titolo">Murlan <span class="semi-titolo">♠ ♥ ♦ ♣</span></h1>
+    <p class="sottotitolo">Il gioco di carte albanese, online con gli amici</p>
+
+    <div class="pannello">
+      <label for="campo-nome">Il tuo nome</label>
+      <input id="campo-nome" type="text" maxlength="16" autocomplete="nickname" placeholder="Es. Mario">
+
+      <button id="btn-crea" class="btn btn-principale">Crea una stanza</button>
+
+      <div class="separatore"><span>oppure entra in una stanza</span></div>
+
+      <label for="campo-codice">Codice stanza</label>
+      <input id="campo-codice" type="text" maxlength="4" autocomplete="off" placeholder="Es. KTRW">
+      <button id="btn-entra" class="btn">Entra</button>
+    </div>
+  </main>
+
+  <!-- ============ SCHERMATA 2: SALA D'ATTESA ============ -->
+  <main id="schermata-attesa" class="schermata nascosta">
+    <h1 class="titolo piccolo">Murlan</h1>
+
+    <div class="pannello">
+      <div class="codice-stanza">
+        Stanza <strong id="testo-codice">----</strong>
+      </div>
+      <div class="riga-link">
+        <input id="campo-link" type="text" readonly>
+        <button id="btn-copia" class="btn btn-piccolo">Copia link</button>
+      </div>
+    </div>
+
+    <!-- Risultato dell'ultima partita (se c'è) -->
+    <div id="box-risultato" class="pannello risultato nascosta"></div>
+
+    <div class="pannello">
+      <h2>Giocatori <span id="conta-giocatori" class="grigio"></span></h2>
+      <ul id="lista-attesa" class="lista-giocatori"></ul>
+
+      <div id="azioni-host">
+        <button id="btn-bot" class="btn">+ Aggiungi bot</button>
+        <button id="btn-avvia" class="btn btn-principale">Avvia partita</button>
+        <p id="avviso-due" class="avviso nascosta">Partita a 2 giocatori: modalità test.</p>
+      </div>
+      <p id="attesa-host" class="grigio nascosta">In attesa che l'host avvii la partita…</p>
+    </div>
+
+    <button id="btn-esci" class="btn btn-secondario">Esci dalla stanza</button>
+  </main>
+
+  <!-- ============ SCHERMATA 3: PARTITA ============ -->
+  <main id="schermata-gioco" class="schermata nascosta">
+    <!-- Banner di pausa (giocatore disconnesso) -->
+    <div id="banner-pausa" class="banner-pausa nascosta"></div>
+
+    <!-- Gli altri giocatori -->
+    <ul id="lista-gioco" class="giocatori-tavolo"></ul>
+
+    <!-- Il tavolo -->
+    <section class="tavolo">
+      <div id="tavolo-info" class="tavolo-info"></div>
+      <div id="tavolo-carte" class="carte-tavolo"></div>
+    </section>
+
+    <!-- Di chi è il turno -->
+    <div id="testo-turno" class="testo-turno"></div>
+
+    <!-- Messaggio di errore (giocata non valida) -->
+    <div id="messaggio-errore" class="messaggio-errore nascosta"></div>
+
+    <!-- La mia mano -->
+    <section class="mia-zona">
+      <div id="mia-mano" class="mano"></div>
+      <div class="pulsanti-gioco">
+        <button id="btn-passo" class="btn btn-grande">Passo</button>
+        <button id="btn-gioca" class="btn btn-principale btn-grande">Gioca</button>
+      </div>
+    </section>
+
+    <!-- Registro degli avvenimenti -->
+    <details class="registro" open>
+      <summary>Cosa è successo</summary>
+      <ul id="lista-log"></ul>
+    </details>
+  </main>
+
+  <!-- Messaggi temporanei (es. "Link copiato") -->
+  <div id="toast" class="toast nascosta"></div>
+
+  <!-- Socket.io: il file viene fornito automaticamente dal server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

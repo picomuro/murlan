@@ -1,0 +1,248 @@
+/* ============================================================
+   STILE DEL GIOCO
+   Pensato prima per il telefono, poi allargato per il computer.
+   ============================================================ */
+
+:root {
+  --tappeto: #0f5132;        /* verde del tavolo */
+  --tappeto-scuro: #0a3a24;
+  --pannello: rgba(0, 0, 0, 0.28);
+  --testo: #f4f1e8;
+  --grigio: #b9c9bf;
+  --oro: #f2c14e;
+  --rosso: #c62828;
+  --nero: #1b1b1b;
+  --blu: #2f80ed;
+  --larghezza-carta: clamp(40px, 11vw, 64px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--testo);
+  background: radial-gradient(ellipse at top, #187047 0%, var(--tappeto) 45%, var(--tappeto-scuro) 100%) fixed;
+}
+
+.schermata {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+}
+
+.nascosta { display: none !important; }
+.grigio { color: var(--grigio); font-weight: normal; }
+
+h1, h2 { margin: 0 0 12px; }
+h2 { font-size: 1.1rem; }
+
+.titolo {
+  text-align: center;
+  font-size: 2.6rem;
+  letter-spacing: 1px;
+  margin-top: 24px;
+}
+.titolo.piccolo { font-size: 1.6rem; margin-top: 0; }
+.semi-titolo { display: block; font-size: 1.2rem; color: var(--oro); letter-spacing: 6px; }
+.sottotitolo { text-align: center; color: var(--grigio); margin-top: 0; }
+
+.pannello {
+  background: var(--pannello);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 0 auto 14px;
+  max-width: 460px;
+}
+
+label { display: block; margin: 8px 0 4px; font-size: 0.9rem; color: var(--grigio); }
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--nero);
+}
+#campo-codice { text-transform: uppercase; letter-spacing: 4px; }
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #e8e4d8;
+  color: var(--nero);
+  touch-action: manipulation;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-principale { background: var(--oro); }
+.btn-secondario { background: transparent; color: var(--grigio); border: 1px solid var(--grigio); max-width: 460px; margin: 0 auto; }
+.btn-piccolo { width: auto; margin: 0; padding: 10px 12px; white-space: nowrap; }
+.btn-grande { font-size: 1.15rem; padding: 14px; }
+.btn-mini { display: inline-block; width: auto; margin: 0 0 0 8px; padding: 4px 10px; font-size: 0.85rem; }
+
+.separatore {
+  display: flex; align-items: center; gap: 8px;
+  margin: 18px 0 6px; color: var(--grigio); font-size: 0.85rem;
+}
+.separatore::before, .separatore::after { content: ""; flex: 1; height: 1px; background: var(--grigio); opacity: 0.4; }
+
+/* ---------- Sala d'attesa ---------- */
+.codice-stanza { text-align: center; font-size: 1.1rem; }
+.codice-stanza strong { display: block; font-size: 2.4rem; letter-spacing: 8px; color: var(--oro); }
+.riga-link { display: flex; gap: 8px; margin-top: 10px; }
+.riga-link input { font-size: 0.85rem; padding: 10px; }
+
+.lista-giocatori { list-style: none; margin: 0; padding: 0; }
+.lista-giocatori li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.etichetta {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  vertical-align: middle;
+}
+.etichetta.oro { background: var(--oro); color: var(--nero); }
+.etichetta.rossa { background: var(--rosso); }
+
+.avviso { color: var(--oro); font-size: 0.9rem; text-align: center; margin: 10px 0 0; }
+
+.risultato { text-align: center; }
+.risultato .grande { font-size: 1.2rem; margin: 4px 0; }
+.risultato ol { text-align: left; display: inline-block; margin: 8px 0; }
+
+/* ---------- Partita: giocatori ---------- */
+.giocatori-tavolo {
+  list-style: none; margin: 0 0 10px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+}
+.giocatori-tavolo li {
+  background: var(--pannello);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  min-width: 96px;
+  text-align: center;
+}
+.giocatori-tavolo li.di-turno { border-color: var(--oro); box-shadow: 0 0 10px rgba(242, 193, 78, 0.6); }
+.giocatori-tavolo li.finito { opacity: 0.55; }
+.giocatori-tavolo li.disconnesso { border-color: var(--rosso); }
+.giocatori-tavolo .nome { font-weight: 700; display: block; }
+.giocatori-tavolo .info { font-size: 0.8rem; color: var(--grigio); }
+
+/* ---------- Partita: tavolo ---------- */
+.tavolo {
+  background: rgba(0, 0, 0, 0.18);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  min-height: 140px;
+  padding: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px;
+}
+.tavolo-info { color: var(--grigio); text-align: center; }
+.carte-tavolo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+
+.testo-turno {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  min-height: 1.4em;
+}
+.testo-turno.mio { color: var(--oro); }
+
+.messaggio-errore {
+  background: var(--rosso);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 6px auto;
+  max-width: 560px;
+  text-align: center;
+}
+
+.banner-pausa {
+  background: #7a1f1f;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.banner-pausa .riga { margin-top: 8px; }
+
+/* ---------- Le carte ---------- */
+.carta {
+  width: var(--larghezza-carta);
+  height: calc(var(--larghezza-carta) * 1.42);
+  background: #fffdf7;
+  color: var(--nero);
+  border-radius: 7px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  user-select: none;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+}
+.carta .valore { font-size: calc(var(--larghezza-carta) * 0.42); font-weight: 800; line-height: 1; }
+.carta .seme { font-size: calc(var(--larghezza-carta) * 0.42); line-height: 1.1; }
+.carta.rossa { color: var(--rosso); }
+.carta.jolly .valore { font-size: calc(var(--larghezza-carta) * 0.2); letter-spacing: 0.5px; }
+.carta.jolly .seme { font-size: calc(var(--larghezza-carta) * 0.5); }
+
+.mano { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 14px 0 6px; }
+.mano .carta { cursor: pointer; }
+.mano .carta.selezionata {
+  transform: translateY(-12px);
+  box-shadow: 0 0 0 3px var(--blu), 0 6px 10px rgba(0, 0, 0, 0.5);
+}
+.mano.non-mio-turno .carta { cursor: default; }
+
+.pulsanti-gioco { display: flex; gap: 10px; max-width: 460px; margin: 6px auto 0; }
+.pulsanti-gioco .btn { margin-top: 0; }
+
+.messaggio-finito { text-align: center; font-size: 1.2rem; color: var(--oro); padding: 20px 0; }
+
+/* ---------- Registro ---------- */
+.registro {
+  margin: 16px auto 0;
+  max-width: 560px;
+  background: var(--pannello);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+.registro summary { cursor: pointer; color: var(--grigio); }
+.registro ul { list-style: none; padding: 0; margin: 8px 0 0; max-height: 180px; overflow-y: auto; }
+.registro li { padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #222; color: #fff;
+  padding: 10px 16px; border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 10; max-width: 90vw; text-align: center;
+}
+
+@media (min-width: 700px) {
+  .tavolo { min-height: 180px; }
+}
