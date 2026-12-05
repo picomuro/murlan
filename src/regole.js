@@ -5,7 +5,7 @@
  * ============================================================
  * Questo file contiene SOLO la logica delle carte:
  *   - come è fatto un mazzo
- *   - come si riconosce una combinazione (singola, coppia, tris, scala, bomba)
+ *   - come si riconosce una combinazione (singola, coppia, tris, scala, poker)
  *   - quando una combinazione ne batte un'altra
  * Non sa nulla di giocatori, turni o rete: così è facile da testare
  * (vedi test/regole.test.js).
@@ -122,7 +122,7 @@ function ordinaCarte(carte) {
  * Guarda un gruppo di carte e dice che combinazione è.
  *
  * Se è valida restituisce:   { tipo, numero, valore }
- *   - tipo:   'singola' | 'coppia' | 'tris' | 'scala' | 'bomba'
+ *   - tipo:   'singola' | 'coppia' | 'tris' | 'scala' | 'poker'
  *   - numero: quante carte (serve per confrontare le scale)
  *   - valore: il rango che conta per il confronto
  *             (per la scala è la carta più alta)
@@ -147,7 +147,7 @@ function riconosciCombinazione(carte) {
   if (tuttiUguali) {
     if (n === 2) return { tipo: 'coppia', numero: 2, valore: ranghi[0] };
     if (n === 3) return { tipo: 'tris', numero: 3, valore: ranghi[0] };
-    if (n === 4) return { tipo: 'bomba', numero: 4, valore: ranghi[0] };
+    if (n === 4) return { tipo: 'poker', numero: 4, valore: ranghi[0] };
     return {
       errore: 'Più di 4 carte dello stesso valore non formano una combinazione valida.',
     };
@@ -158,7 +158,7 @@ function riconosciCombinazione(carte) {
   if (n === 3) return { errore: 'Un tris deve avere 3 carte dello stesso valore.' };
   if (n === 4) {
     return {
-      errore: 'Con 4 carte puoi giocare solo una bomba (4 carte dello stesso valore). Le scale hanno almeno 5 carte.',
+      errore: 'Con 4 carte puoi giocare solo un poker (4 carte dello stesso valore). Le scale hanno almeno 5 carte.',
     };
   }
 
@@ -189,7 +189,7 @@ function descriviTipo(comb) {
     case 'coppia': return 'una coppia';
     case 'tris': return 'un tris';
     case 'scala': return `una scala di ${comb.numero} carte`;
-    case 'bomba': return 'una bomba';
+    case 'poker': return 'un poker';
     default: return 'una combinazione';
   }
 }
@@ -202,18 +202,18 @@ function descriviTipo(comb) {
 function confrontaCombinazioni(nuova, tavolo) {
   if (!tavolo) return { ok: true };
 
-  // La bomba si può giocare sopra qualsiasi cosa...
-  if (nuova.tipo === 'bomba') {
-    if (tavolo.tipo !== 'bomba') return { ok: true };
-    // ...ma sopra un'altra bomba serve una bomba più alta.
+  // Il poker si può giocare sopra qualsiasi cosa...
+  if (nuova.tipo === 'poker') {
+    if (tavolo.tipo !== 'poker') return { ok: true };
+    // ...ma sopra un altro poker serve un poker più alto.
     if (nuova.valore > tavolo.valore) return { ok: true };
-    return { ok: false, motivo: 'Una bomba si batte solo con una bomba di valore più alto.' };
+    return { ok: false, motivo: 'Un poker si batte solo con un poker di valore più alto.' };
   }
 
-  if (tavolo.tipo === 'bomba') {
+  if (tavolo.tipo === 'poker') {
     return {
       ok: false,
-      motivo: 'Sul tavolo c\'è una bomba: puoi batterla solo con una bomba più alta.',
+      motivo: 'Sul tavolo c\'è un poker: puoi batterlo solo con un poker più alto.',
     };
   }
 
@@ -221,7 +221,7 @@ function confrontaCombinazioni(nuova, tavolo) {
   if (nuova.tipo !== tavolo.tipo) {
     return {
       ok: false,
-      motivo: `Sul tavolo c'è ${descriviTipo(tavolo)}: devi giocare lo stesso tipo di combinazione (oppure una bomba).`,
+      motivo: `Sul tavolo c'è ${descriviTipo(tavolo)}: devi giocare lo stesso tipo di combinazione (oppure un poker).`,
     };
   }
   if (nuova.numero !== tavolo.numero) {
@@ -257,7 +257,7 @@ function descriviGiocata(comb, carte) {
       const piuBassa = ETICHETTE[comb.valore - comb.numero + 1];
       return `scala da ${piuBassa} a ${v}`;
     }
-    case 'bomba': return `BOMBA di ${v}!`;
+    case 'poker': return `POKER di ${v}!`;
     default: return '';
   }
 }

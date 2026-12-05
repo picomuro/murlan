@@ -34,10 +34,10 @@ test('singola: qualsiasi carta, anche un jolly', () => {
   assert.equal(comb('JR').tipo, 'singola');
 });
 
-test('coppia, tris e bomba (poker)', () => {
+test('coppia, tris e poker', () => {
   assert.deepEqual(comb('8♠ 8♥'), { tipo: 'coppia', numero: 2, valore: 8 });
   assert.deepEqual(comb('K♠ K♥ K♦'), { tipo: 'tris', numero: 3, valore: 13 });
-  assert.deepEqual(comb('2♠ 2♥ 2♦ 2♣'), { tipo: 'bomba', numero: 4, valore: 15 });
+  assert.deepEqual(comb('2♠ 2♥ 2♦ 2♣'), { tipo: 'poker', numero: 4, valore: 15 });
 });
 
 test('combinazioni non valide', () => {
@@ -45,7 +45,7 @@ test('combinazioni non valide', () => {
   assert.ok(comb('8♠ 8♥ 9♦').errore, 'tris di valori diversi');
   assert.ok(comb('5♠ 6♥ 7♦ 8♣').errore, 'scala di 4 carte');
   assert.ok(R.riconosciCombinazione([]).errore, 'nessuna carta');
-  // 5 carte uguali (possibile con 2 mazzi): non è una bomba
+  // 5 carte uguali (possibile con 2 mazzi): non è un poker
   const cinque = [R.carta('9♠'), R.carta('9♥'), R.carta('9♦'), R.carta('9♣'), R.carta('9♠', 1)];
   assert.ok(R.riconosciCombinazione(cinque).errore);
 });
@@ -106,14 +106,14 @@ test('confronto: scale della stessa lunghezza con carta più alta maggiore', () 
   assert.ok(batte('10♠ J♥ Q♦ K♣ A♠ 2♠', '9♠ 10♥ J♦ Q♣ K♠ A♠'));
 });
 
-test('bomba: batte qualsiasi combinazione, ma solo una bomba più alta batte una bomba', () => {
+test('poker: batte qualsiasi combinazione, ma solo un poker più alto batte un poker', () => {
   assert.ok(batte('3♠ 3♥ 3♦ 3♣', 'JR'));
   assert.ok(batte('3♠ 3♥ 3♦ 3♣', '2♠ 2♥'));
   assert.ok(batte('3♠ 3♥ 3♦ 3♣', 'A♠ A♥ A♦'));
   assert.ok(batte('3♠ 3♥ 3♦ 3♣', '10♠ J♥ Q♦ K♣ A♠ 2♠'));
   assert.ok(batte('4♠ 4♥ 4♦ 4♣', '3♠ 3♥ 3♦ 3♣'));
   assert.ok(!batte('3♠ 3♥ 3♦ 3♣', '4♠ 4♥ 4♦ 4♣'));
-  assert.ok(!batte('JR', '3♠ 3♥ 3♦ 3♣'), 'un jolly non batte una bomba');
+  assert.ok(!batte('JR', '3♠ 3♥ 3♦ 3♣'), 'un jolly non batte un poker');
   assert.ok(!batte('2♠ 2♥', '3♠ 3♥ 3♦ 3♣'));
 });
 
@@ -126,7 +126,7 @@ test('due mazzi: una carta identica NON batte quella sul tavolo', () => {
   const jollyR1 = R.riconosciCombinazione([R.carta('JR', 1)]);
   assert.equal(R.confrontaCombinazioni(jollyR1, jollyR0).ok, false);
 
-  // due bombe uguali (8 carte uguali con 2 mazzi): la seconda non batte la prima
+  // due poker uguali (8 carte uguali con 2 mazzi): la seconda non batte la prima
   const b0 = R.riconosciCombinazione(['7♠', '7♥', '7♦', '7♣'].map((t) => R.carta(t, 0)));
   const b1 = R.riconosciCombinazione(['7♠', '7♥', '7♦', '7♣'].map((t) => R.carta(t, 1)));
   assert.equal(R.confrontaCombinazioni(b1, b0).ok, false);

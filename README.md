@@ -150,10 +150,10 @@ Render vede il push e ripubblica da solo (Auto-Deploy).
 - **Valori** dal più basso: 3 4 5 6 7 8 9 10 J Q K A 2, jolly nero, jolly rosso.
   I semi non contano.
 - **Combinazioni**: singola (anche jolly), coppia, tris, scala di almeno 5 carte
-  consecutive (il 2 solo dopo l'asso, niente giro, niente jolly), bomba = poker.
+  consecutive (il 2 solo dopo l'asso, niente giro, niente jolly), poker = 4 carte dello stesso valore.
 - **Confronto**: stesso tipo e stesso numero di carte, valore più alto (per le
-  scale conta la carta più alta). Carte uguali non battono. La bomba si gioca
-  sopra qualsiasi cosa; una bomba si batte solo con una bomba più alta.
+  scale conta la carta più alta). Carte uguali non battono. Il poker si gioca
+  sopra qualsiasi cosa; un poker si batte solo con un poker più alto.
 - **Giro**: chi passa può rientrare. Quando tutti gli altri in gioco passano di
   seguito, l'ultimo che ha giocato vince il giro e apre; se ha già finito le
   carte apre il successivo ancora in gioco.
@@ -166,8 +166,8 @@ Render vede il push e ripubblica da solo (Auto-Deploy).
   perdente — e inizia il perdente. Se uno dei due ha lasciato la stanza: niente
   scambio e inizia chi ha il 3♠.
 - **Bot**: aprono con la carta singola più bassa; rispondono con la combinazione
-  più bassa dello stesso tipo; non usano bombe (tranne per rispondere a una
-  bomba); altrimenti passano. Circa 1 secondo tra una mossa e l'altra.
+  più bassa dello stesso tipo; non usano il poker (tranne per rispondere a un
+  poker); altrimenti passano. Circa 1 secondo tra una mossa e l'altra.
 - **Disconnessioni**: se un umano si disconnette durante la partita, il gioco va
   in pausa senza limiti di tempo. Rientra aprendo la stanza con lo **stesso nome**
   (oppure semplicemente ricaricando la pagina). L'host può anche far prendere il

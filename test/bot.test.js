@@ -42,14 +42,14 @@ test('scala della stessa lunghezza, la più bassa possibile', () => {
   assert.equal(scelta('4♠ 5♥ 6♦ 8♣ 9♠', '3♠ 4♥ 5♦ 6♣ 7♥'), null);
 });
 
-test('non usa mai le bombe contro altre combinazioni', () => {
+test('non usa mai il poker contro altre combinazioni', () => {
   assert.equal(scelta('7♠ 7♥ 7♦ 7♣', 'K♠'), null);
   assert.equal(scelta('7♠ 7♥ 7♦ 7♣', 'K♠ K♥'), null);
-  // contro una coppia più bassa gioca una coppia, non la bomba
+  // contro una coppia più bassa gioca una coppia, non il poker
   assert.equal(scelta('7♠ 7♥ 7♦ 7♣', '5♠ 5♥'), '7♠ 7♥');
 });
 
-test('risponde a una bomba solo con una bomba più alta', () => {
+test('risponde a un poker solo con un poker più alto', () => {
   assert.equal(scelta('9♠ 9♥ 9♦ 9♣ JR', '8♠ 8♥ 8♦ 8♣'), '9♠ 9♥ 9♦ 9♣');
   assert.equal(scelta('5♠ 5♥ 5♦ 5♣ JR', '8♠ 8♥ 8♦ 8♣'), null);
 });

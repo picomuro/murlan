@@ -127,7 +127,7 @@ test('partita in 2 giocatori', () => {
   assert.equal(p.vincitore().id, 'B');
 });
 
-test('bomba sopra una singola, poi solo bomba più alta', () => {
+test('poker sopra una singola, poi solo poker più alto', () => {
   const p = partitaDiProva([
     '3♠ 4♥',
     '6♠ 6♥ 6♦ 6♣ 8♠',
@@ -135,7 +135,7 @@ test('bomba sopra una singola, poi solo bomba più alta', () => {
   ]);
   assert.ok(p.gioca('A', ids('3♠')).ok);
   assert.ok(p.gioca('B', ids('6♠ 6♥ 6♦ 6♣')).ok);
-  assert.match(p.gioca('C', ids('2♥')).errore, /bomba/);
+  assert.match(p.gioca('C', ids('2♥')).errore, /poker/);
   assert.ok(p.gioca('C', ids('7♠ 7♥ 7♦ 7♣')).ok);
 });
 

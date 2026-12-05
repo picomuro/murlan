@@ -8,7 +8,7 @@
  *    (alla prima giocata della partita gioca il 3♠, obbligatorio);
  *  - se deve rispondere: gioca la combinazione più bassa dello STESSO
  *    tipo che batte quella sul tavolo;
- *  - non usa mai le bombe, tranne per rispondere a una bomba già sul tavolo;
+ *  - non usa mai il poker, tranne per rispondere a un poker già sul tavolo;
  *  - se non ha niente da giocare, passa.
  */
 
@@ -53,7 +53,7 @@ function sceltaBot(mano, tavolo, serve3Picche = false) {
     }
     case 'coppia':
     case 'tris':
-    case 'bomba': {
+    case 'poker': {
       // Cerca il valore più basso, più alto di quello sul tavolo,
       // di cui ha abbastanza carte.
       for (const [rango, gruppo] of gruppiPerValore(carte)) {
